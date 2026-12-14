@@ -3,7 +3,7 @@ name: Generate with Ollama and Deploy to Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch: # מאפשר להריץ ידנית בלחיצת כפתור
+  workflow_dispatch: ר
 
 permissions:
   contents: read
