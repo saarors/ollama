@@ -9,6 +9,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 jobs:
   build-and-generate:
@@ -29,7 +30,7 @@ jobs:
       - name: Generate content with Ollama
         run: |
           mkdir -p public
-          RESPONSE=$(ollama run qwen2.5:1.5b "כתוב משפט השראה קצר בעברית למתכנתים")
+          RESPONSE=$(ollama run qwen2.5:1.5b " בלי שום הערות רק משפט אחד עד 5 מילים כתוב משפט השראה קצר בעברית למתכנתים")
           cat <<EOF > public/index.html
           <!DOCTYPE html>
           <html lang="he" dir="rtl">
@@ -56,3 +57,10 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Trigger next run
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run "${{ github.workflow }}" --ref "${{ github.ref_name }}"
